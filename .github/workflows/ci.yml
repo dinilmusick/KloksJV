@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Install sibling ULTRST-Armada Maven artifacts
+        run: |
+          mkdir -p ../.deps
+          for repo in GutJV KrnlJV FrnlJV KloksJV FloksJV; do
+            if [ "$repo" = "${GITHUB_REPOSITORY##*/}" ]; then
+              break
+            fi
+            git clone --depth 1 "https://github.com/dinilmusick/${repo}.git" "../.deps/${repo}"
+            (cd "../.deps/${repo}" && mvn -B install -DskipTests)
+          done
+      - name: Run Maven tests
+        run: mvn -B test
