@@ -2,7 +2,7 @@ package com.dinilmusick.ultrstarmada.kloksjv;
 
 import com.dinilmusick.ultrstarmada.frnljv.FrnlRuntime;
 import com.dinilmusick.ultrstarmada.gutjv.GutStrings;
-import com.dinilmusick.ultrstarmada.krnljv.ServiceRuntime;
+import com.dinilmusick.ultrstarmada.krnljv.KernelRegistry;
 import java.util.*;
 import java.util.function.Function;
 
@@ -13,7 +13,7 @@ public class AikoRuntime {
 
     public record MidiEvent(int channel, int note, int velocity, String kind) {}
 
-    private final ServiceRuntime kernel = new ServiceRuntime();
+    private final KernelRegistry kernel = new KernelRegistry();
     private final FrnlRuntime frontend = new FrnlRuntime();
     private final Map<String, Function<Object, Object>> functions = new TreeMap<>();
     private final Map<String, Function<Map<String, Object>, Map<String, Object>>> nodes = new LinkedHashMap<>();
@@ -22,7 +22,7 @@ public class AikoRuntime {
     private final Map<String, Map<String, Function<Object[], Object>>> wasmModules = new LinkedHashMap<>();
     private final List<MidiEvent> midiEvents = new ArrayList<>();
 
-    public ServiceRuntime kernel() { return kernel; }
+    public KernelRegistry kernel() { return kernel; }
     public FrnlRuntime frontend() { return frontend; }
 
     public void registerFunction(String name, Function<Object, Object> fn) { functions.put(name, fn); }
